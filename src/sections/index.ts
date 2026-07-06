@@ -1,0 +1,8 @@
+export { Hero } from "./Hero"
+export { Problema } from "./Problema"
+export { Solucion } from "./Solucion"
+export { Servicios } from "./Servicios"
+export { ProyectosDestacados } from "./ProyectosDestacados"
+export { ComoTrabajo } from "./ComoTrabajo"
+export { SobreMi } from "./SobreMi"
+export { Contacto } from "./Contacto"

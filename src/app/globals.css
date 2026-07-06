@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf9;
+  --foreground: #1c1917;
+  --primary: #d97706;
+  --primary-foreground: #fafaf9;
+  --primary-light: #fef3c7;
+  --muted: #78716c;
+  --muted-background: #f5f5f4;
+  --border: #e7e5e4;
+  --accent: #0f766e;
+  --accent-light: #ccfbf1;
+  --gradient-hero: linear-gradient(135deg, #fef3c7 0%, #fafaf9 50%, #f5f5f4 100%);
+  --gradient-cta: linear-gradient(135deg, #d97706, #b45309);
+  --gradient-card: linear-gradient(135deg, #fef3c7, #fde68a);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-muted: var(--muted);
+  --color-muted-background: var(--muted-background);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  transition: color 0.2s ease;
+}
+
+button:not(:disabled),
+a {
+  cursor: pointer;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--foreground), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-primary {
+  background: linear-gradient(135deg, var(--primary), #b45309);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-gradient-hero {
+  background: var(--gradient-hero);
+}
+
+.bg-gradient-cta {
+  background: var(--gradient-cta);
+}
+
+.bg-gradient-card {
+  background: var(--gradient-card);
 }
