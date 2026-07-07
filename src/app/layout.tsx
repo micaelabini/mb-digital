@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
-const baseUrl = "https://mbdigital.vercel.app"
+const baseUrl = "https://mb-digital.vercel.app"
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
