@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 import { Container } from "./Container"
 import { Button } from "./Button"
 import { cn } from "@/lib/utils"
@@ -45,13 +45,29 @@ export function Header() {
     return () => observer.disconnect()
   }, [isHome])
 
+  const scrollToSection = useCallback(
+    (section: string) => {
+      const el = document.getElementById(section)
+      if (el) {
+        const offset = 64
+        const top = el.getBoundingClientRect().top + window.scrollY - offset
+        window.scrollTo({ top, behavior: "smooth" })
+      }
+    },
+    []
+  )
+
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>, section: string) {
     if (isHome) {
       e.preventDefault()
-      document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })
+      scrollToSection(section)
       setIsOpen(false)
     }
   }
+
+  useEffect(() => {
+    setIsOpen(false)
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">
@@ -87,7 +103,7 @@ export function Header() {
                 onClick={(e) => {
                   if (isHome) {
                     e.preventDefault()
-                    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" })
+                    scrollToSection("contacto")
                   }
                 }}
               >
@@ -99,7 +115,8 @@ export function Header() {
           <button
             className="md:hidden"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Menú"
+            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isOpen}
           >
             <svg
               width="24"
@@ -118,16 +135,21 @@ export function Header() {
           </button>
         </nav>
 
-        {isOpen && (
-          <div className="border-t border-border pb-4 md:hidden">
-            <ul className="flex flex-col gap-4 pt-4">
+        <div
+          className={cn(
+            "overflow-hidden transition-all duration-300 ease-in-out md:hidden",
+            isOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
+          )}
+        >
+          <div className="border-t border-border pb-4 pt-4">
+            <ul className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={(e) => handleClick(e, link.section)}
                     className={cn(
-                      "text-sm transition-colors",
+                      "block text-sm transition-colors",
                       isHome && activeSection === link.section
                         ? "text-foreground font-medium"
                         : "text-muted hover:text-foreground"
@@ -144,7 +166,7 @@ export function Header() {
                     onClick={(e) => {
                       if (isHome) {
                         e.preventDefault()
-                        document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" })
+                        scrollToSection("contacto")
                       }
                       setIsOpen(false)
                     }}
@@ -155,7 +177,7 @@ export function Header() {
               </li>
             </ul>
           </div>
-        )}
+        </div>
       </Container>
     </header>
   )

@@ -1,6 +1,7 @@
 import { Section } from "@/components/Section"
 import { ServiceCard } from "@/components/ServiceCard"
 import { Reveal } from "@/components/Reveal"
+import { Container } from "@/components/Container"
 
 const services = [
   {
@@ -56,21 +57,21 @@ export function Servicios() {
     <Section id="servicios">
       <Reveal>
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full border border-primary/20 bg-primary-light px-4 py-1.5 text-xs font-medium text-primary">
+          <span className="inline-block rounded-full border border-primary/20 bg-primary-light px-3 py-1 text-xs font-medium text-primary sm:px-4 sm:py-1.5">
             Servicios
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
+          <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
             Lo que puedo hacer por tu negocio
           </h2>
         </div>
       </Reveal>
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
+      <Container className="mt-10 grid gap-4 sm:gap-6 md:mt-12 md:grid-cols-2">
         {services.map((service, i) => (
           <Reveal key={service.title} delay={i * 100}>
             <ServiceCard {...service} />
           </Reveal>
         ))}
-      </div>
+      </Container>
     </Section>
   )
 }

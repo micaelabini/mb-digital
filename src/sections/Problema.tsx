@@ -46,23 +46,23 @@ export function Problema() {
       <div className="relative">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-accent/20 bg-accent-light px-4 py-1.5 text-xs font-medium text-accent">
+            <span className="inline-block rounded-full border border-accent/20 bg-accent-light px-3 py-1 text-xs font-medium text-accent sm:px-4 sm:py-1.5">
               El desafío
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
+            <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
               Tu negocio merece más que estar en internet
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">
+            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg md:mt-6">
               Tener un sitio web no basta. Muchas marcas invierten en presencia
               digital pero no ven resultados porque falta estrategia, claridad y un
               diseño que realmente conecte con su audiencia.
             </p>
           </div>
         </Reveal>
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:gap-6 md:mt-16 md:grid-cols-3">
           {items.map((item, i) => (
             <Reveal key={item.title} delay={i * 150}>
-              <div className="group rounded-xl border border-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-red-200/50">
+              <div className="group rounded-xl border border-border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-red-200/50 sm:p-6">
                 <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-red-50 text-red-500 ring-1 ring-red-100">
                   {item.icon}
                 </div>
